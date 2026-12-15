@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raio-X do bolo</title>
-<meta name="description" content="Descubra em 1 minuto quanto sobra do seu bolo e quanto você ganha por hora. Grátis, sem cadastro.">
-<meta property="og:title" content="Quanto você ganha por hora fazendo um bolo?">
+<title>Raio-X do seu trabalho</title>
+<meta name="description" content="Descubra em 1 minuto quanto sobra do que você vende e quanto você ganha por hora. Para confeitaria, beleza e serviços. Grátis, sem cadastro.">
+<meta property="og:title" content="Quanto você ganha por hora de trabalho?">
 <meta property="og:description" content="Descubra em 1 minuto. Grátis, sem cadastro.">
 <meta property="og:image" content="https://leandropiassetta.github.io/planilha-esperta-site/avatar.png">
 <meta property="og:url" content="https://leandropiassetta.github.io/planilha-esperta-site/raio-x/">
@@ -38,8 +38,17 @@ form .botao{border:0;cursor:pointer;width:100%}
 .alvo p{margin-top:14px;font-size:19px}
 .links{margin-top:22px;font-size:16px}
 .links a{display:inline-block;padding:10px 0}
-.bolo{display:none}
-@media(min-width:800px){.bolo{display:block;margin-top:44px}.bolo .desenho{width:300px;margin:0}}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font:700 21px/1.25 "Space Grotesk",system-ui,sans-serif}
+.ramos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ramos label{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:88px;padding:10px 4px;border:2px solid var(--tinta);border-radius:10px;font-size:15px;cursor:pointer;background:#fff}
+.ramos input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ramos svg{width:34px;height:34px}
+.ramos label:has(:checked){background:var(--amarelo);box-shadow:3px 3px 0 var(--tinta)}
+.ramos label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
+#perguntas{display:grid;gap:16px}
+#perguntas[hidden]{display:none}
+@media(min-width:800px){.duas>div:first-child h1{max-width:9em}}
 </style>
 </head>
 <body>
@@ -47,29 +56,31 @@ form .botao{border:0;cursor:pointer;width:100%}
 <section class="faixa abre"><div class="dentro">
 <div class="marca"><img src="../avatar.png" alt="" width="40" height="40">Planilha Esperta</div>
 <div class="duas">
-<div><h1>Quanto você ganha por hora fazendo um bolo?</h1>
-<p class="texto">Pense no último bolo que você vendeu e responda 5 perguntas. O raio-x mostra quanto sobrou e quanto valeu a sua hora.</p>
-<p class="miudo">Grátis e sem cadastro. Seus números não saem do seu aparelho.</p>
-<div class="bolo"><svg class="desenho" viewBox="0 0 220 170" aria-hidden="true" fill="none" stroke="#16202a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<path d="M110 8c9 10 10 15 5 20a7 7 0 0 1-10 0c-5-5-4-10 5-20z" fill="#ffe45c"/>
-<path d="M105 32h10v28h-10z" fill="#fff"/><path d="M105 46l10-7M105 57l10-7" stroke="#12836f" stroke-width="3"/>
-<path d="M40 78h140v72H40z" fill="#f2b98a"/><path d="M164 78h16v72h-16z" fill="#dd9c69" stroke="none"/>
-<path d="M40 114h140v12H40z" fill="#fffdf7"/>
-<path d="M36 74c0-8 6-14 14-14h120c8 0 14 6 14 14v14c0 12-18 12-18 0 0-5-12-5-12 0v12c0 12-18 12-18 0V88c0-5-12-5-12 0v4c0 12-18 12-18 0v-4c0-5-12-5-12 0v16c0 12-18 12-18 0V88c0-5-12-5-12 0 0 12-18 12-18 0z" fill="#f78fa7"/>
-<path d="M52 69h30" stroke="#fff"/>
-<g fill="#d92d3f"><path d="M54 43c9-6 22-2 22 6 0 7-7 13-11 13s-13-8-13-13c0-2 0-4 2-6z"/><path d="M144 43c9-6 22-2 22 6 0 7-7 13-11 13s-13-8-13-13c0-2 0-4 2-6z"/></g>
-<g stroke="#12836f" stroke-width="5"><path d="M64 41l-7-5M64 41l3-8M64 41l8-2M154 41l-7-5M154 41l3-8M154 41l8-2"/></g>
-<path d="M40 78v72h140V78"/>
-<path d="M14 150h192c0 9-8 14-18 14H32c-10 0-18-5-18-14z" fill="#fff"/>
-</svg></div></div>
+<div><h1>Quanto você ganha por hora de trabalho?</h1>
+<p class="texto">Escolha o que você faz e responda 5 perguntas rápidas. O raio-x mostra quanto sobrou e quanto valeu a sua hora.</p>
+<p class="miudo">Grátis e sem cadastro. Seus números não saem do seu aparelho.</p></div>
 <form id="form" novalidate>
-<label for="preco">Por quanto você vendeu?<span class="campo">R$ <input id="preco" inputmode="decimal" autocomplete="off" placeholder="ex.: 220,00"></span></label>
-<label for="ingredientes">Quanto gastou de ingredientes?<span class="campo">R$ <input id="ingredientes" inputmode="decimal" autocomplete="off" placeholder="ex.: 85,00"></span></label>
-<label for="embalagem">Quanto gastou de embalagem?<small>A caixa, o papelão embaixo do bolo, o enfeite de cima. Se não usou, deixe em branco.</small><span class="campo">R$ <input id="embalagem" inputmode="decimal" autocomplete="off" placeholder="ex.: 13,00"></span></label>
-<label for="taxa">A maquininha ou o app descontou quanto?<small>É a taxa da venda. Com taxa de 3%, de R$&nbsp;100 você recebe R$&nbsp;97. Não teve ou não sabe? Deixe em branco.</small><span class="campo"><input id="taxa" inputmode="decimal" autocomplete="off" placeholder="ex.: 3"> %</span></label>
-<label for="horas">Quantas horas você trabalhou nele?<small>Some massa, recheio, decoração e a louça. Uma hora e meia: escreva 1h30.</small><span class="campo"><input id="horas" autocomplete="off" placeholder="ex.: 4"> horas</span></label>
+<fieldset><legend>O que você faz?</legend><div class="ramos">
+<label><input type="radio" name="ramo" value="confeitaria"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" stroke="#16202a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M11 27h26l-4 17H15z" fill="#ffe45c"/><path d="M20 31l1 9M28 31l-1 9" fill="none" stroke-width="2.5"/>
+<path d="M10 28c-6-1-6-10 1-11 0-7 6-10 13-10s13 3 13 10c7 1 7 10 1 11z" fill="#f78fa7"/><circle cx="24" cy="7" r="4.5" fill="#d92d3f"/>
+</svg>Confeitaria</label>
+<label><input type="radio" name="ramo" value="beleza"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" stroke="#16202a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 3h12l2 18H16z" fill="#12836f"/><path d="M14 22h20c4 0 6 2 6 6v12c0 4-2 6-6 6H14c-4 0-6-2-6-6V28c0-4 2-6 6-6z" fill="#f78fa7"/><path d="M15 29v9" stroke="#fff"/>
+</svg>Beleza</label>
+<label><input type="radio" name="ramo" value="servicos"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" fill="none" stroke="#16202a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 15v-4c0-3 2-5 5-5h6c3 0 5 2 5 5v4"/><path d="M7 15h34c2 0 3 1 3 3v24H4V18c0-2 1-3 3-3z" fill="#d92d3f"/><path d="M4 27h40"/><path d="M19 23h10v9H19z" fill="#ffe45c"/>
+</svg>Serviços</label>
+</div></fieldset>
+<div id="perguntas" hidden>
+<label for="preco"><span id="p-preco"></span><small id="d-preco"></small><span class="campo">R$ <input id="preco" inputmode="decimal" autocomplete="off"></span></label>
+<label for="material"><span id="p-material"></span><small id="d-material"></small><span class="campo">R$ <input id="material" inputmode="decimal" autocomplete="off"></span></label>
+<label for="extra"><span id="p-extra"></span><small id="d-extra"></small><span class="campo">R$ <input id="extra" inputmode="decimal" autocomplete="off"></span></label>
+<label for="taxa"><span id="p-taxa"></span><small id="d-taxa"></small><span class="campo"><input id="taxa" inputmode="decimal" autocomplete="off"> %</span></label>
+<label for="horas"><span id="p-horas"></span><small id="d-horas"></small><span class="campo"><input id="horas" autocomplete="off"> horas</span></label>
 <p class="erro" id="erro" role="alert"></p>
 <button class="botao">Ver o raio-x</button>
+</div>
 </form>
 </div></div></section>
 
@@ -78,18 +89,18 @@ form .botao{border:0;cursor:pointer;width:100%}
 <div class="barra" id="barra" aria-hidden="true"></div><ul class="partes" id="partes"></ul></div>
 <div><div class="alvo"><label for="alvo">Quanto você quer ganhar por hora?<span class="campo">R$ <input id="alvo" inputmode="decimal" autocomplete="off" value="25,00"></span></label>
 <p id="sugestao" aria-live="polite"></p></div>
-<p class="links"><a id="zap" target="_blank" rel="noopener">Mandar o raio-x para quem também faz bolo</a></p></div>
+<p class="links"><a id="zap" target="_blank" rel="noopener">Mandar o raio-x para alguém</a></p></div>
 </div></section>
 
 <section class="faixa dores" id="depois" hidden><div class="dentro"><h2>Ainda falta descontar as contas do mês</h2>
-<p style="margin:18px 0 26px;max-width:38em">Luz, gás, aluguel, internet e DAS também saem desse dinheiro. A planilha divide essas contas entre os seus produtos, sugere o preço de cada um e mostra o lucro do mês.</p>
-<a class="botao" href="../confeitaria/">Ver a planilha de R$ 47</a></div></section>
+<p style="margin:18px 0 26px;max-width:38em">Luz, gás, aluguel, internet e DAS também saem desse dinheiro. A planilha divide essas contas entre <span id="itens"></span>, sugere o preço de cada um e mostra o lucro do mês.</p>
+<a class="botao" id="comprar" href="../">Ver a planilha de R$ 47</a></div></section>
 </main>
 <footer><div class="dentro"><p>Planilha Esperta · <a href="https://www.instagram.com/planilhaesperta/">@planilhaesperta</a></p>
 <p>O raio-x é uma estimativa feita com os números que você digitou e não substitui um contador.</p></div></footer>
 <script>
 {
-// Conta do "Raio-X do bolo" (site/raio-x.html). Fica separada da página para ser testada em test/raio-x.test.js.
+// Conta do "Raio-X" (site/raio-x.html). Fica separada da página para ser testada em test/raio-x.test.js.
 // O resultado é antes das contas do mês (luz, gás, aluguel): a página avisa isso e aponta a planilha.
 
 // Lê o que a pessoa digita: "220", "1.234,56", "12.50", "R$ 98,83". Vazio ou inválido → null.
@@ -109,31 +120,70 @@ function lerHoras(texto) {
 const centavos = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 // taxa em % do preço. precoPara(alvo) = preço, arredondado para cima em reais, que paga `alvo` por hora.
-function raioX({ preco, ingredientes, embalagem, taxa, horas }) {
+function raioX({ preco, material, extra, taxa, horas }) {
   const valorTaxa = centavos(preco * taxa / 100);
-  const sobra = centavos(preco - ingredientes - embalagem - valorTaxa);
+  const sobra = centavos(preco - material - extra - valorTaxa);
   return {
     valorTaxa,
     sobra,
     porHora: centavos(sobra / horas),
-    precoPara: (alvo) => Math.ceil(centavos((ingredientes + embalagem + alvo * horas) / (1 - taxa / 100))),
+    precoPara: (alvo) => Math.ceil(centavos((material + extra + alvo * horas) / (1 - taxa / 100))),
   };
 }
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const reais = (n) => `${n < 0 ? '−' : ''}R$ ${nf.format(Math.abs(n))}`;
-let atual = null;
+let atual = null, ramo = null;
+
+// Textos de cada ramo: [pergunta, explicação, exemplo do campo].
+const TAXA = ['A maquininha ou o app descontou quanto?', 'É a taxa da venda. Com taxa de 3%, de R$\u00a0100 você recebe R$\u00a097. Não teve ou não sabe? Deixe em branco.', '3'];
+const RAMOS = {
+  confeitaria: { item: 'Este bolo ou doce', itens: 'os seus produtos', material: 'Ingredientes', extra: 'Embalagem', campos: {
+    preco: ['Por quanto você vendeu?', 'Pense no último bolo ou encomenda de doces.', '120,00'],
+    material: ['Quanto gastou de ingredientes?', '', '60,00'],
+    extra: ['Quanto gastou de embalagem?', 'A caixa, o papelão embaixo do bolo, o enfeite de cima. Se não usou, deixe em branco.', '10,00'],
+    taxa: TAXA,
+    horas: ['Quantas horas você trabalhou nele?', 'Some massa, recheio, decoração e a louça. Uma hora e meia: escreva 1h30.', '4'] } },
+  beleza: { item: 'Este atendimento', itens: 'os seus atendimentos', material: 'Produtos', extra: 'Descartáveis', campos: {
+    preco: ['Quanto você cobrou?', 'Pense no último atendimento que você fez.', '50,00'],
+    material: ['Quanto gastou de produto?', 'Esmalte, tinta, creme: só a parte que usou nesse atendimento. Vale um valor aproximado.', '6,00'],
+    extra: ['Quanto gastou de descartáveis?', 'Luva, lixa, algodão, touca. Se não usou, deixe em branco.', '3,00'],
+    taxa: TAXA,
+    horas: ['Quantas horas levou?', 'Some a preparação e a limpeza depois. Uma hora e meia: escreva 1h30.', '1h30'] } },
+  servicos: { item: 'Este serviço', itens: 'os seus serviços', material: 'Peças e material', extra: 'Deslocamento', campos: {
+    preco: ['Quanto você cobrou?', 'Pense no último serviço que você fez, com as peças incluídas.', '150,00'],
+    material: ['Quanto gastou de peças e material?', 'Só o que você comprou ou usou nesse serviço. Se não usou, escreva 0.', '30,00'],
+    extra: ['Quanto gastou para ir até o cliente?', 'Gasolina, ônibus, pedágio, estacionamento. Se não gastou, deixe em branco.', '15,00'],
+    taxa: TAXA,
+    horas: ['Quantas horas levou?', 'Some o caminho de ida e volta. Uma hora e meia: escreva 1h30.', '3'] } },
+};
+
+function escolher(nome) {
+  ramo = RAMOS[nome];
+  for (const [id, [pergunta, explicacao, exemplo]] of Object.entries(ramo.campos)) {
+    $(`p-${id}`).textContent = pergunta;
+    $(`d-${id}`).textContent = explicacao;
+    $(id).placeholder = `ex.: ${exemplo}`;
+    $(id).value = '';
+  }
+  $('itens').textContent = ramo.itens;
+  $('comprar').href = `../${nome}/`;
+  $('erro').textContent = '';
+  atual = null;
+  $('resultado').hidden = $('depois').hidden = true;
+  $('perguntas').hidden = false;
+}
 
 function ler() {
   const vazioZero = (id) => ($(id).value.trim() === '' ? 0 : lerNumero($(id).value));
-  const d = { preco: lerNumero($('preco').value), ingredientes: lerNumero($('ingredientes').value), embalagem: vazioZero('embalagem'), taxa: vazioZero('taxa'), horas: lerHoras($('horas').value) };
+  const d = { preco: lerNumero($('preco').value), material: lerNumero($('material').value), extra: vazioZero('extra'), taxa: vazioZero('taxa'), horas: lerHoras($('horas').value) };
   const regras = [
-    ['preco', d.preco > 0, 'Coloque por quanto você vendeu, só com números. Exemplo: 220,00'],
-    ['ingredientes', d.ingredientes !== null, 'Coloque quanto gastou de ingredientes. Exemplo: 85,00'],
-    ['embalagem', d.embalagem !== null, 'O valor da embalagem precisa ser um número. Exemplo: 13,00'],
+    ['preco', d.preco > 0, 'Coloque quanto você cobrou, só com números. Exemplo: 120,00'],
+    ['material', d.material !== null, `Responda “${ramo.campos.material[0]}” com um número. Exemplo: ${ramo.campos.material[2]}`],
+    ['extra', d.extra !== null, `Responda “${ramo.campos.extra[0]}” com um número ou deixe em branco.`],
     ['taxa', d.taxa !== null && d.taxa < 100, 'A taxa precisa ser uma porcentagem menor que 100. Exemplo: 3'],
-    ['horas', d.horas > 0, 'Coloque quantas horas você trabalhou. Exemplo: 4 ou 1h30'],
+    ['horas', d.horas > 0, 'Coloque quantas horas levou. Exemplo: 4 ou 1h30'],
   ];
   return { d, falha: regras.find(([, certo]) => !certo) };
 }
@@ -144,17 +194,17 @@ function sugerir() {
   if (!(alvo > 0)) { $('sugestao').textContent = 'Coloque um valor por hora. Exemplo: 25,00'; return; }
   const preco = atual.r.precoPara(alvo);
   $('sugestao').textContent = atual.r.porHora >= alvo
-    ? `Este bolo já paga isso. O preço mínimo seria ${reais(preco)}, e você cobrou ${reais(atual.d.preco)}.`
-    : `Este bolo teria que custar pelo menos ${reais(preco)}. Você cobrou ${reais(atual.d.preco)}.`;
+    ? `${ramo.item} já paga isso. O preço mínimo seria ${reais(preco)}, e você cobrou ${reais(atual.d.preco)}.`
+    : `${ramo.item} teria que custar pelo menos ${reais(preco)}. Você cobrou ${reais(atual.d.preco)}.`;
 }
 
 function mostrar(d) {
   const r = raioX(d);
   atual = { d, r };
-  $('titulo').textContent = r.sobra > 0 ? `De ${reais(d.preco)}, sobraram ${reais(r.sobra)}.` : r.sobra < 0 ? `Este bolo deu prejuízo de ${reais(-r.sobra)}.` : 'Este bolo só pagou os custos.';
+  $('titulo').textContent = r.sobra > 0 ? `De ${reais(d.preco)}, sobraram ${reais(r.sobra)}.` : r.sobra < 0 ? `${ramo.item} deu prejuízo de ${reais(-r.sobra)}.` : `${ramo.item} só pagou os custos.`;
   $('hora').textContent = reais(r.porHora);
   $('legenda').textContent = r.sobra > 0 ? 'por hora de trabalho, antes das contas do mês' : 'por hora de trabalho: você trabalhou sem ganhar';
-  const partes = [['Ingredientes', d.ingredientes, '#f78fb3'], ['Embalagem', d.embalagem, '#8fb4ff'], ['Taxa da maquininha ou do app', r.valorTaxa, '#16202a'], ['O que sobrou', r.sobra, '#12836f']];
+  const partes = [[ramo.material, d.material, '#f78fb3'], [ramo.extra, d.extra, '#8fb4ff'], ['Taxa da maquininha ou do app', r.valorTaxa, '#16202a'], ['O que sobrou', r.sobra, '#12836f']];
   const base = Math.max(d.preco, d.preco - r.sobra);
   $('barra').replaceChildren(...partes.filter(([, v]) => v > 0).map(([, v, cor]) => {
     const p = document.createElement('span');
@@ -174,6 +224,7 @@ function mostrar(d) {
 
 $('form').addEventListener('submit', (ev) => {
   ev.preventDefault();
+  if (!ramo) return;
   const { d, falha } = ler();
   $('erro').textContent = falha ? falha[2] : '';
   if (falha) { $(falha[0]).focus(); return; }
@@ -182,13 +233,18 @@ $('form').addEventListener('submit', (ev) => {
   $('resultado').scrollIntoView();
 });
 // Depois do primeiro raio-x, mudar um número atualiza o resultado na hora.
-$('form').addEventListener('input', () => {
-  if (!atual) return;
+$('form').addEventListener('input', (ev) => {
+  if (!atual || ev.target.name === 'ramo') return;
   const { d, falha } = ler();
   if (!falha) { $('erro').textContent = ''; mostrar(d); }
 });
 $('alvo').addEventListener('input', sugerir);
-$('zap').href = `https://wa.me/?text=${encodeURIComponent('Olha esse raio-x: ele mostra quanto a gente ganha por hora fazendo um bolo. É grátis: https://leandropiassetta.github.io/planilha-esperta-site/raio-x/')}`;
+for (const opcao of document.getElementsByName('ramo')) opcao.addEventListener('change', () => escolher(opcao.value));
+// Um post pode levar direto ao ramo: raio-x/?ramo=beleza. Ao recarregar, o navegador pode manter a opção marcada.
+const pedido = new URLSearchParams(location.search).get('ramo');
+const marcado = [...document.getElementsByName('ramo')].find((o) => (pedido ? o.value === pedido : o.checked));
+if (marcado) { marcado.checked = true; escolher(marcado.value); }
+$('zap').href = `https://wa.me/?text=${encodeURIComponent('Olha esse raio-x: ele mostra quanto a gente ganha por hora de trabalho. É grátis: https://leandropiassetta.github.io/planilha-esperta-site/raio-x/')}`;
 }
 </script>
 </body>
