@@ -90,3 +90,46 @@ footer p+p{margin-top:6px}
   footer{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Demonstração de uma venda e das abas da planilha */
+.demonstracao {
+.abre{--grade:#edede5}
+.abre .duas{gap:22px 52px}
+.marca{margin-bottom:24px}
+mark{background:linear-gradient(transparent 66%,var(--amarelo) 66%);color:inherit}
+.conta header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--verde-escuro);color:white;gap:8px}
+.conta h2{background:none;padding:0;margin-top:4px}
+.conta small{font-weight:600;letter-spacing:1px}
+.conta .desenho{width:84px;flex:none;margin:0}
+.conta dl div{align-items:center}
+.compra h2{font-size:25px}
+.abre .texto{margin:10px 0 16px}
+.atalho{display:inline-block;margin-top:14px;color:var(--verde-escuro);font-weight:600}
+@media(min-width:800px){.conta{grid-column:2;grid-row:1/3}
+.abre h1{align-self:end}
+.compra{align-self:start}}
+@media(max-width:480px){.marca{font-size:14px;gap:5px}
+.marca .ramo{font-size:13px;padding:4px}
+.marca img{width:30px;height:30px}
+.abre .duas{gap:20px}
+.conta header{padding:10px 14px}
+.conta .desenho{width:66px}
+.conta dl div{padding:9px 13px;gap:8px;font-size:15px;line-height:1.35}
+.conta .total dd{font-size:24px}
+.conta p{padding:10px 13px;font-size:13px}
+.abre .texto{font-size:16px;line-height:1.45}
+.compra h2{font-size:22px}
+.compra .botao{font-size:17px;padding:12px}
+.compra .miudo{text-align:center;font-size:14px}}
+
+  .etapa{display:inline-block;color:var(--verde-escuro);font-weight:600;margin-bottom:8px;font-size:15px}
+  .tela h3{font-size:clamp(23px,3vw,32px);line-height:1.12}
+  .tela + .tela{border-top:1px solid var(--grade);padding-top:36px}
+  .tela .folha td:last-child{white-space:nowrap}
+  .folha .resultado{background:#def6ec;color:#064d41}
+  .tela .nota{line-height:1.5}
+  .tela{margin-top:32px}
+  #planilha{scroll-margin-top:24px}
+  @media(min-width:800px){.tela{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.tela td{padding:10px 8px}}
+}
